@@ -2,7 +2,7 @@
 
 Үл хөдлөх хөрөнгийн агентуудад зориулсан дотоод систем. Агент бүр өөрийн зар, харилцагч, үзлэг, хэлцлээ удирдана; менежер, админ бүх агентын мэдээллийг харна.
 
-**Stack:** Node.js + Express + MongoDB (Mongoose) · React + Vite
+**Stack:** Node.js + Express + MongoDB (Mongoose) · React + Vite (веб) · Expo / React Native (гар утас)
 
 ## Боломжууд
 
@@ -39,6 +39,28 @@ Production: `npm run build && npm start` — сервер `client/dist`-ийг �
 
 MongoDB Atlas ашиглах бол `server/.env` дотор `MONGODB_URI=mongodb+srv://...` гэж тавина.
 
+## Гар утасны апп (Expo Go)
+
+`mobile/` хавтаст Expo (React Native) апп байгаа. Веб хувилбартай ижил серверт холбогдоно: самбар, үл хөдлөх, харилцагч (залгах, SMS, тэмдэглэл), үзлэг, хэлцэл.
+
+1. Утсандаа **Expo Go** аппыг суулгана (App Store / Google Play).
+2. Сервер асаалттай байна (`npm run dev:server`).
+3. Компьютерийн Wi-Fi IP хаягийг олно: Windows дээр `ipconfig` → "IPv4 Address" (жишээ нь `192.168.1.5`).
+4. Тохиргоо:
+   ```bash
+   cd mobile
+   copy .env.example .env      # macOS/Linux: cp .env.example .env
+   ```
+   `mobile/.env` дотор `EXPO_PUBLIC_API_URL=http://192.168.1.5:4000` гэж өөрийн IP-г бичнэ.
+5. Асаах:
+   ```bash
+   npm install
+   npx expo start
+   ```
+6. Терминал дээр гарсан **QR кодыг** утсаараа уншуулна (Android: Expo Go доторх "Scan QR code", iPhone: камер).
+
+Утас, компьютер **нэг Wi-Fi** сүлжээнд байх ёстой. Windows Firewall асуувал "Allow access" дарна. Холбогдохгүй бол `npx expo start --tunnel` гэж оролдоно.
+
 ## Тест
 
 ```bash
@@ -70,6 +92,10 @@ server/src/
   models/      User, Property, Client, Showing, Deal
   routes/      auth, users, crud (ерөнхий), properties, clients, showings, deals, dashboard
   middleware/  auth (JWT, эрх, агентаар шүүх), error
+mobile/src/
+  app/         Expo Router дэлгэцүүд: login, (tabs)/самбар, үл хөдлөх, харилцагч, үзлэг, хэлцэл, form/[resource], client/[id]
+  components/  ResourceList, Fields, ui
+  lib/         api, auth, resources (талбарын тохиргоо), labels
 client/src/
   pages/       Login, Dashboard, Properties, Clients, Showings, Deals, Agents
   components/  ResourcePage (жагсаалт+шүүлтүүр+форм), ResourceForm, Modal
