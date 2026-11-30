@@ -22,14 +22,22 @@ export const setUnauthorizedHandler = (fn) => {
 
 export async function api(path, { method = 'GET', body } = {}) {
   let res;
+  // Without a timeout, a request blocked by a firewall can hang for minutes with a spinner.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     res = await fetch(`${API_URL}/api${path}`, {
       method,
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
     });
   } catch {
-    throw new Error(`Сервертэй холбогдож чадсангүй (${API_URL}). Утас, компьютер нэг Wi-Fi-д байгаа эсэхийг шалгана уу.`);
+    throw new Error(
+      `Сервертэй холбогдож чадсангүй (${API_URL}). Сервер асаалттай, утас компьютер нэг Wi-Fi-д байгаа, Windows Firewall 4000 портыг зөвшөөрсөн эсэхийг шалгана уу.`
+    );
+  } finally {
+    clearTimeout(timer);
   }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => ({}));
