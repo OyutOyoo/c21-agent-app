@@ -14,7 +14,7 @@ function Layout({ children }) {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <div className="brand">C21 <span>Agent</span></div>
+        <div className="brand"><img src="/logo.png" alt="" className="brand-logo" />C21 <span>Agent</span></div>
         <nav>
           <NavLink to="/" end>Хянах самбар</NavLink>
           <NavLink to="/properties">Үл хөдлөх</NavLink>

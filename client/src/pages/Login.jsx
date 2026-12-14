@@ -22,6 +22,7 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <form className="login card" onSubmit={submit}>
+        <img src="/logo.png" alt="C21 лого" className="login-logo" />
         <div className="brand big">C21 <span>Agent</span></div>
         <p className="muted">{mode === 'login' ? 'Агентын системд нэвтрэх' : 'Анхны админ бүртгэл үүсгэх'}</p>
         {mode === 'register' && <input placeholder="Нэр" value={form.name} onChange={set('name')} required />}

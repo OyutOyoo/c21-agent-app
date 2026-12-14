@@ -38,7 +38,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); bord
 .sidebar { width: 220px; background: var(--ink); color: #fff; display: flex; flex-direction: column; padding: 1.25rem 0; position: sticky; top: 0; height: 100vh; }
 .brand { font-weight: 800; font-size: 1.4rem; padding: 0 1.25rem 1.25rem; letter-spacing: .02em; }
 .brand span { color: var(--gold); font-weight: 400; }
-.brand.big { font-size: 2rem; padding: 0; color: var(--ink); }
+.brand.big { font-size: 2rem; padding: 0; color: var(--ink); justify-content: center; }
+.brand { display: flex; align-items: center; gap: .3em; }
+.brand-logo { height: 1.5em; width: auto; }
+.login-logo { height: 84px; width: auto; align-self: center; }
 .sidebar nav { display: flex; flex-direction: column; flex: 1; }
 .sidebar nav a { color: #ccc; text-decoration: none; padding: .65rem 1.25rem; border-left: 3px solid transparent; }
 .sidebar nav a:hover { color: #fff; }

@@ -23,6 +23,15 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1C1C1C"
+        }
+      ],
       "expo-secure-store",
       "@react-native-community/datetimepicker"
     ]
