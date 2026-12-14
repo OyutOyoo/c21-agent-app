@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { useAuth } from '../lib/auth';
 import { API_URL } from '../lib/api';
@@ -30,6 +30,7 @@ export default function Login() {
   return (
     <KeyboardAvoidingView style={s.wrap} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={s.card}>
+        <Image source={require('../../assets/logo.png')} style={s.logo} resizeMode="contain" accessibilityLabel="C21 лого" />
         <Text style={s.brand}>
           C21 <Text style={{ color: C.gold, fontWeight: '400' }}>Agent</Text>
         </Text>
@@ -47,7 +48,8 @@ export default function Login() {
 const s = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: C.ink, justifyContent: 'center', padding: 20 },
   card: { backgroundColor: '#fff', borderRadius: 14, padding: 22, gap: 10 },
-  brand: { fontSize: 32, fontWeight: '800', color: C.ink },
-  muted: { color: C.muted, marginBottom: 6 },
+  logo: { width: 72, height: 92, alignSelf: 'center', marginBottom: 4 },
+  brand: { fontSize: 32, fontWeight: '800', color: C.ink, textAlign: 'center' },
+  muted: { color: C.muted, marginBottom: 6, textAlign: 'center' },
   input: { borderWidth: 1, borderColor: C.line, borderRadius: 8, padding: 12, fontSize: 16, color: C.ink },
 });
